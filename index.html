@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Job Genie</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <div class="container">
+        <h1>Job Genie 🧞‍♂️</h1>
+        <form method="post">
+            <input type="text" name="name" placeholder="Your Name" required>
+            <input type="text" name="title" placeholder="Job Title (e.g., Web Developer)" required>
+            <button type="submit">Generate Cover Letter</button>
+        </form>
+
+        {% if result %}
+            <div class="result">
+                <h3>Your AI-Generated Cover Letter:</h3>
+                <pre>{{ result }}</pre>
+                <a id="shareButton" href="#" target="_blank">📧 Share via Email</a>
+                <script>
+                    const emailBody = encodeURIComponent(`{{ result }}`);
+                    const subject = encodeURIComponent("Job Application");
+                    const to = "recruiter@example.com";
+                    document.getElementById("shareButton").href = `mailto:${to}?subject=${subject}&body=${emailBody}`;
+                </script>
+            </div>
+        {% endif %}
+    </div>
+</body>
+</html>
